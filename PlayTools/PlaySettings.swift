@@ -99,6 +99,19 @@ let settings = PlaySettings.shared
     @objc lazy var blockSleepSpamming = settingsData.blockSleepSpamming
 
     @objc lazy var ignoreUnityKeyboardInitializationError = settingsData.ignoreUnityKeyboardInitializationError
+
+    @objc lazy var hapticsEnabled = settingsData.hapticsEnabled
+
+    @objc lazy var hapticsIntensity = settingsData.hapticsIntensity
+
+    @objc lazy var hapticsMinPulseMs = settingsData.hapticsMinPulseMs
+
+    @objc lazy var hapticsEndfieldMotion = settingsData.hapticsEndfieldMotion
+    @objc lazy var hapticsEndfieldPunch = settingsData.hapticsEndfieldPunch
+    @objc lazy var hapticsEndfieldProbe = settingsData.hapticsEndfieldProbe
+    @objc lazy var hapticsEndfieldPCM = settingsData.hapticsEndfieldPCM
+
+    @objc lazy var hapticsCoreHapticsProxy = settingsData.hapticsCoreHapticsProxy
 }
 
 struct AppSettingsData: Codable {
@@ -134,4 +147,86 @@ struct AppSettingsData: Codable {
     var resizableAspectRatioHeight = 0
     var blockSleepSpamming = false
     var ignoreUnityKeyboardInitializationError = false
+    var hapticsEnabled = true
+    var hapticsIntensity: Float = 1.0
+    var hapticsMinPulseMs = 35
+    var hapticsCoreHapticsProxy = false
+    var hapticsEndfieldMotion = false
+    var hapticsEndfieldPunch = false
+    var hapticsEndfieldProbe = false
+    var hapticsEndfieldPCM = false
+
+    enum CodingKeys: String, CodingKey {
+        case keymapping, sensitivity, disableTimeout, iosDeviceModel, windowWidth, windowHeight
+        case customScaler, resolution, aspectRatio, displayRotation, notch, bypass, discordActivity
+        case version, playChain, playChainDebugging, inverseScreenValues, windowFixMethod, rootWorkDir
+        case noKMOnInput, enableScrollWheel, hideTitleBar, floatingWindow, checkMicPermissionSync
+        case limitMotionUpdateFrequency, disableBuiltinMouse, resizableAspectRatioType
+        case resizableAspectRatioWidth, resizableAspectRatioHeight, blockSleepSpamming
+        case ignoreUnityKeyboardInitializationError
+        case hapticsEnabled, hapticsIntensity, hapticsMinPulseMs, hapticsCoreHapticsProxy
+        case hapticsEndfieldMotion, hapticsEndfieldPunch, hapticsEndfieldProbe, hapticsEndfieldPCM
+    }
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try decodeInputAndDisplay(from: container)
+        try decodeRuntimeAndHaptics(from: container)
+    }
+
+    private mutating func decodeInputAndDisplay(from container: KeyedDecodingContainer<CodingKeys>) throws {
+        keymapping = try container.decodeOrDefault(.keymapping, default: true)
+        sensitivity = try container.decodeOrDefault(.sensitivity, default: 50)
+        disableTimeout = try container.decodeOrDefault(.disableTimeout, default: false)
+        iosDeviceModel = try container.decodeOrDefault(.iosDeviceModel, default: "iPad13,8")
+        windowWidth = try container.decodeOrDefault(.windowWidth, default: 1920)
+        windowHeight = try container.decodeOrDefault(.windowHeight, default: 1080)
+        customScaler = try container.decodeOrDefault(.customScaler, default: 2.0)
+        resolution = try container.decodeOrDefault(.resolution, default: 2)
+        aspectRatio = try container.decodeOrDefault(.aspectRatio, default: 1)
+        displayRotation = try container.decodeOrDefault(.displayRotation, default: 0)
+        notch = try container.decodeOrDefault(.notch, default: false)
+        inverseScreenValues = try container.decodeOrDefault(.inverseScreenValues, default: false)
+        windowFixMethod = try container.decodeOrDefault(.windowFixMethod, default: 0)
+        hideTitleBar = try container.decodeOrDefault(.hideTitleBar, default: false)
+        floatingWindow = try container.decodeOrDefault(.floatingWindow, default: false)
+        resizableAspectRatioType = try container.decodeOrDefault(.resizableAspectRatioType, default: 0)
+        resizableAspectRatioWidth = try container.decodeOrDefault(.resizableAspectRatioWidth, default: 0)
+        resizableAspectRatioHeight = try container.decodeOrDefault(.resizableAspectRatioHeight, default: 0)
+    }
+
+    private mutating func decodeRuntimeAndHaptics(from container: KeyedDecodingContainer<CodingKeys>) throws {
+        bypass = try container.decodeOrDefault(.bypass, default: false)
+        discordActivity = try container.decodeOrDefault(.discordActivity, default: DiscordActivity())
+        version = try container.decodeOrDefault(.version, default: "2.0.0")
+        playChain = try container.decodeOrDefault(.playChain, default: false)
+        playChainDebugging = try container.decodeOrDefault(.playChainDebugging, default: false)
+        rootWorkDir = try container.decodeOrDefault(.rootWorkDir, default: true)
+        noKMOnInput = try container.decodeOrDefault(.noKMOnInput, default: false)
+        enableScrollWheel = try container.decodeOrDefault(.enableScrollWheel, default: true)
+        checkMicPermissionSync = try container.decodeOrDefault(.checkMicPermissionSync, default: false)
+        limitMotionUpdateFrequency = try container.decodeOrDefault(.limitMotionUpdateFrequency, default: false)
+        disableBuiltinMouse = try container.decodeOrDefault(.disableBuiltinMouse, default: false)
+        blockSleepSpamming = try container.decodeOrDefault(.blockSleepSpamming, default: false)
+        ignoreUnityKeyboardInitializationError = try container.decodeOrDefault(
+            .ignoreUnityKeyboardInitializationError,
+            default: false
+        )
+        hapticsEnabled = try container.decodeOrDefault(.hapticsEnabled, default: true)
+        hapticsIntensity = try container.decodeOrDefault(.hapticsIntensity, default: 1.0)
+        hapticsMinPulseMs = try container.decodeOrDefault(.hapticsMinPulseMs, default: 35)
+        hapticsEndfieldMotion = try container.decodeOrDefault(.hapticsEndfieldMotion, default: false)
+        hapticsEndfieldPunch = try container.decodeOrDefault(.hapticsEndfieldPunch, default: false)
+        hapticsEndfieldProbe = try container.decodeOrDefault(.hapticsEndfieldProbe, default: false)
+        hapticsEndfieldPCM = try container.decodeOrDefault(.hapticsEndfieldPCM, default: false)
+        hapticsCoreHapticsProxy = try container.decodeOrDefault(.hapticsCoreHapticsProxy, default: false)
+    }
+}
+
+private extension KeyedDecodingContainer {
+    func decodeOrDefault<T: Decodable>(_ key: Key, default defaultValue: T) throws -> T {
+        try decodeIfPresent(T.self, forKey: key) ?? defaultValue
+    }
 }

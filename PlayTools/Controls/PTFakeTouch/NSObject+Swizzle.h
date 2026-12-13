@@ -12,6 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface NSObject (Swizzle)
 
 - (void)swizzleInstanceMethod:(SEL)origSelector withMethod:(SEL)newSelector;
++ (void)swizzleClassMethod:(SEL)origSelector withMethod:(SEL)newSelector;
 
 @end
 

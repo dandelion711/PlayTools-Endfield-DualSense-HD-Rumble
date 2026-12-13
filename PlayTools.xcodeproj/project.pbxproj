@@ -88,6 +88,16 @@
 		B6D774FF2ACFC3D900C0D9D8 /* SwordRPC in Frameworks */ = {isa = PBXBuildFile; productRef = B6D774FE2ACFC3D900C0D9D8 /* SwordRPC */; };
 		D04B12CA2EF6F3DD008FEC14 /* MediaVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = D04B12C92EF6F3DD008FEC14 /* MediaVolume.m */; };
 		EEB248592B81D074000C230A /* PlayedAppleDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB248582B81D074000C230A /* PlayedAppleDB.swift */; };
+		F10000012F50000100000001 /* PlayHapticsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000022F50000100000001 /* PlayHapticsBridge.swift */; };
+		F100000C2F50000100000001 /* PlayHapticsPatternBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000D2F50000100000001 /* PlayHapticsPatternBuilder.swift */; };
+		F100000E2F50000100000001 /* PlayHapticsEngineRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000F2F50000100000001 /* PlayHapticsEngineRunner.swift */; };
+		F10000032F50000100000001 /* PlayHapticsHooks.m in Sources */ = {isa = PBXBuildFile; fileRef = F10000042F50000100000001 /* PlayHapticsHooks.m */; };
+		F10000142F50000100000001 /* EndfieldMotion.m in Sources */ = {isa = PBXBuildFile; fileRef = F10000152F50000100000001 /* EndfieldMotion.m */; };
+		F10000122F50000100000001 /* PlayCoreHapticsProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000132F50000100000001 /* PlayCoreHapticsProxy.swift */; };
+		F10000162F50000100000001 /* EndfieldEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000172F50000100000001 /* EndfieldEnvelope.swift */; };
+		F10000052F50000100000001 /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000062F50000100000001 /* CoreHaptics.framework */; };
+		F10000072F50000100000001 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000082F50000100000001 /* AudioToolbox.framework */; };
+		F10000092F50000100000001 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000A2F50000100000001 /* GameController.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -191,6 +201,16 @@
 		D04B12C92EF6F3DD008FEC14 /* MediaVolume.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaVolume.m; sourceTree = "<group>"; };
 		D04B12CC2EF6F3F9008FEC14 /* MediaVolume.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaVolume.h; sourceTree = "<group>"; };
 		EEB248582B81D074000C230A /* PlayedAppleDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayedAppleDB.swift; sourceTree = "<group>"; };
+		F10000022F50000100000001 /* PlayHapticsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayHapticsBridge.swift; sourceTree = "<group>"; };
+		F100000D2F50000100000001 /* PlayHapticsPatternBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayHapticsPatternBuilder.swift; sourceTree = "<group>"; };
+		F100000F2F50000100000001 /* PlayHapticsEngineRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayHapticsEngineRunner.swift; sourceTree = "<group>"; };
+		F10000042F50000100000001 /* PlayHapticsHooks.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlayHapticsHooks.m; sourceTree = "<group>"; };
+		F10000152F50000100000001 /* EndfieldMotion.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EndfieldMotion.m; sourceTree = "<group>"; };
+		F10000132F50000100000001 /* PlayCoreHapticsProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayCoreHapticsProxy.swift; sourceTree = "<group>"; };
+		F10000172F50000100000001 /* EndfieldEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndfieldEnvelope.swift; sourceTree = "<group>"; };
+		F10000062F50000100000001 /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
+		F10000082F50000100000001 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		F100000A2F50000100000001 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -208,6 +228,9 @@
 				B6D774FF2ACFC3D900C0D9D8 /* SwordRPC in Frameworks */,
 				6E84A14528D0F94E00BF7495 /* UIKit.framework in Frameworks */,
 				AA818CB9287ABFB1000BEE9D /* IOKit.framework in Frameworks */,
+				F10000052F50000100000001 /* CoreHaptics.framework in Frameworks */,
+				F10000072F50000100000001 /* AudioToolbox.framework in Frameworks */,
+				F10000092F50000100000001 /* GameController.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -445,6 +468,7 @@
 				AA719799287A481500623C15 /* Editor */,
 				954389D02B3A010E00B063BB /* Keymap */,
 				AA719791287A481500623C15 /* Utils */,
+				F100000B2F50000100000001 /* Haptics */,
 				AA71970A287A44D200623C15 /* Info.plist */,
 				AA719704287A44D200623C15 /* PlaySettings.swift */,
 				AA719706287A44D200623C15 /* PlayCover.swift */,
@@ -536,8 +560,25 @@
 			children = (
 				AA818CBA287ABFD5000BEE9D /* UIKit.framework */,
 				AA818CB8287ABFB1000BEE9D /* IOKit.framework */,
+				F10000062F50000100000001 /* CoreHaptics.framework */,
+				F10000082F50000100000001 /* AudioToolbox.framework */,
+				F100000A2F50000100000001 /* GameController.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F100000B2F50000100000001 /* Haptics */ = {
+			isa = PBXGroup;
+			children = (
+				F10000022F50000100000001 /* PlayHapticsBridge.swift */,
+				F100000D2F50000100000001 /* PlayHapticsPatternBuilder.swift */,
+				F100000F2F50000100000001 /* PlayHapticsEngineRunner.swift */,
+				F10000132F50000100000001 /* PlayCoreHapticsProxy.swift */,
+				F10000172F50000100000001 /* EndfieldEnvelope.swift */,
+				F10000042F50000100000001 /* PlayHapticsHooks.m */,
+				F10000152F50000100000001 /* EndfieldMotion.m */,
+			);
+			path = Haptics;
 			sourceTree = "<group>";
 		};
 		ABCECEE729750BB100746595 /* MysticRunes */ = {
@@ -782,6 +823,13 @@
 				AA71985F287A81A000623C15 /* IOHIDEvent+KIF.m in Sources */,
 				B1E8CF8A28BBE2AB004340D3 /* Keymapping.swift in Sources */,
 				AB7DA47529B85BFB0034ACB2 /* PlayShadow.m in Sources */,
+				F10000012F50000100000001 /* PlayHapticsBridge.swift in Sources */,
+				F100000C2F50000100000001 /* PlayHapticsPatternBuilder.swift in Sources */,
+				F100000E2F50000100000001 /* PlayHapticsEngineRunner.swift in Sources */,
+				F10000122F50000100000001 /* PlayCoreHapticsProxy.swift in Sources */,
+				F10000162F50000100000001 /* EndfieldEnvelope.swift in Sources */,
+				F10000032F50000100000001 /* PlayHapticsHooks.m in Sources */,
+				F10000142F50000100000001 /* EndfieldMotion.m in Sources */,
 				9562D1662AB5049B002C329D /* KeyboardEventAdapter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

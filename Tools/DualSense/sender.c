@@ -3,6 +3,7 @@
 #include <IOKit/hid/IOHIDManager.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include <time.h>
@@ -309,7 +310,7 @@ static void stream(int fd, Sender *s) {
     fprintf(stderr,"PCM client ended reports=%u active=%u stale=%u empty=%u\n",p.reports,p.active,p.drops,p.starved);
 }
 
-static int serve(const char *path) {
+static int serveAt(const char *path, const char *marker) {
     struct sockaddr_un address;
     if (!motionAddress(&address,path)) return 1;
     umask(0077);
@@ -322,6 +323,19 @@ static int serve(const char *path) {
     int server = socket(AF_UNIX,SOCK_STREAM,0);
     if (server < 0 || bind(server,(struct sockaddr *)&address,sizeof(address)) || listen(server,1)) {
         perror("writer socket"); return 1;
+    }
+    if (marker) {
+        // The shared cache lock is held. Replace only our own stale symlink.
+        if (!lstat(marker, &attr) && (!S_ISLNK(attr.st_mode) || attr.st_uid != getuid() || unlink(marker))) {
+            close(server);
+            unlink(path);
+            return 1;
+        }
+        if (symlink(path, marker)) {
+            close(server);
+            unlink(path);
+            return 1;
+        }
     }
     signal(SIGINT,terminate);
     signal(SIGTERM,terminate);
@@ -342,9 +356,33 @@ static int serve(const char *path) {
         close(fd);
     }
     close(server);
+    if (marker) unlink(marker);
     unlink(path);
     close(lock);
     return 0;
+}
+
+static int serve(const char *path) {
+    if (strlen(path) < sizeof(((struct sockaddr_un *)0)->sun_path)) return serveAt(path, NULL);
+    // Keep the socket and lock inside the app container. Only the path passed
+    // to bind/connect is shorter. No process-wide working-directory change.
+    char parent[PATH_MAX], marker[PATH_MAX], temp[] = "/private/tmp/ef.XXXXXX";
+    if (strlcpy(parent, path, sizeof parent) >= sizeof parent || path[0] != '/' ||
+        snprintf(marker, sizeof marker, "%s.link", path) >= (int)sizeof marker) return 1;
+    char *last = strrchr(parent, '/');
+    if (!last || strcmp(last, "/ef-pcm")) return 1;
+    *last = 0;
+    if (!mkdtemp(temp)) return 1;
+    char link[64], shortPath[80];
+    snprintf(link, sizeof link, "%s/cache", temp);
+    snprintf(shortPath, sizeof shortPath, "%s/ef-pcm", link);
+    int result = 1;
+    if (!symlink(parent, link)) {
+        result = serveAt(shortPath, marker);
+        unlink(link);
+    }
+    rmdir(temp);
+    return result;
 }
 
 #ifndef MOTION_TEST

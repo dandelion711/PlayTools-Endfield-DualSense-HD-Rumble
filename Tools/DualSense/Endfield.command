@@ -28,8 +28,8 @@ fi
 fail() { print -u2 -- "$1"; exit 1; }
 
 [[ -x "$writer" && -d "$game" && -d "$cache" && -f "$plist" ]] || fail "Missing game, app settings or writer."
-[[ $(/usr/bin/plutil -extract CFBundleShortVersionString raw "$game/Info.plist") == 1.7.2 ]] ||
-    fail "This integration was only tested on Endfield 1.7.2."
+[[ $(/usr/bin/plutil -extract CFBundleIdentifier raw "$game/Info.plist") == "$bundle" ]] ||
+    fail "Unexpected game bundle."
 /usr/bin/codesign --verify --deep "$saved"
 /usr/bin/codesign --verify "$writer"
 if [[ ${1:-} == --check ]]; then

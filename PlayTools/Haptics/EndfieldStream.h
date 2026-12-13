@@ -8,6 +8,9 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <sys/stat.h>
+#include <limits.h>
+#include <stdio.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -29,9 +32,23 @@ static inline int motionOptions(int fd) {
            setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, sizeof(one)) == 0;
 }
 
+// For long home paths the writer publishes a private, short alias to the
+// same cache directory. Never redirect to a different socket or another user.
+static inline int motionClientAddress(struct sockaddr_un *address, const char *path) {
+    if (motionAddress(address, path)) return 1;
+    char marker[PATH_MAX];
+    if (snprintf(marker, sizeof marker, "%s.link", path) >= (int)sizeof marker) return 0;
+    ssize_t length = readlink(marker, address->sun_path, sizeof address->sun_path);
+    if (length <= 0 || length >= (ssize_t)sizeof address->sun_path) return 0;
+    address->sun_path[length] = 0;
+    struct stat original, alias;
+    return !lstat(path, &original) && S_ISSOCK(original.st_mode) && original.st_uid == getuid() &&
+           !lstat(address->sun_path, &alias) && original.st_dev == alias.st_dev && original.st_ino == alias.st_ino;
+}
+
 static inline int motionConnect(const char *path) {
     struct sockaddr_un address;
-    if (!motionAddress(&address, path)) { errno = ENAMETOOLONG; return -1; }
+    if (!motionClientAddress(&address, path)) { errno = ENAMETOOLONG; return -1; }
     int fd = socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) return -1;
     if (motionOptions(fd) && connect(fd, (struct sockaddr *)&address, sizeof(address)) == 0) return fd;

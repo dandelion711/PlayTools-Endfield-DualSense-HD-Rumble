@@ -615,7 +615,6 @@ static BOOL updateMotion(void) {
 void PHStartEndfieldMotion(void) {
     NSBundle *bundle = NSBundle.mainBundle;
     if (![bundle.bundleIdentifier isEqualToString:@"com.gryphline.endfield.ios"] ||
-        ![[bundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] isEqual:@"1.7.2"] ||
         !PlaySettings.shared.hapticsCoreHapticsProxy || !PlaySettings.shared.hapticsEndfieldMotion) return;
 
     dispatch_async(dispatch_get_main_queue(), ^{
@@ -645,7 +644,10 @@ void PHStartEndfieldMotion(void) {
                 }
                 void *domain = api.domain_get();
                 if (!domain || !api.thread_current()) return;
-                if (!resolveAudio(domain)) {
+                // Check the audio contract on each launch, including after game updates.
+                if (!resolveAudio(domain) || (PlaySettings.shared.hapticsEndfieldPCM &&
+                    (!probe.available || !probe.configuration || !api.object_new ||
+                     !api.gchandle_new || !api.gchandle_get_target || !api.gchandle_free))) {
                     MotionLog(@"unsupported audio adapter, disabling");
                     [timer invalidate];
                     return;
